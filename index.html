@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unify — Simple conversations, unified</title>
+  <meta name="description" content="A simple, minimalist space for conversations. Tap the chat button to log in or sign up." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("unify-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Unify home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>unify</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How it works</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+          title="Toggle light or dark mode"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="chat-btn chat-btn--sm"
+          data-open-auth="login"
+          aria-label="Start chatting — Log in or Sign up"
+          title="Log in or sign up to start chatting"
+        >
+          <svg class="chat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z" />
+            <circle cx="8.5" cy="11" r="0.8" fill="currentColor" stroke="none" />
+            <circle cx="12" cy="11" r="0.8" fill="currentColor" stroke="none" />
+            <circle cx="15.5" cy="11" r="0.8" fill="currentColor" stroke="none" />
+          </svg>
+          <span>Chat</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow">Minimal messaging</p>
+        <h1 class="hero-title">Simple conversations,<br />all in one place.</h1>
+        <p class="hero-subtitle">
+          No clutter, no endless feeds. Just a quiet space to talk with the people who matter.
+        </p>
+
+        <div class="hero-actions">
+          <button
+            type="button"
+            class="chat-btn chat-btn--lg"
+            data-open-auth="signup"
+            aria-label="Start chatting — Sign up or Log in"
+          >
+            <svg class="chat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z" />
+              <circle cx="8.5" cy="11" r="0.8" fill="currentColor" stroke="none" />
+              <circle cx="12" cy="11" r="0.8" fill="currentColor" stroke="none" />
+              <circle cx="15.5" cy="11" r="0.8" fill="currentColor" stroke="none" />
+            </svg>
+            <span>Start chatting</span>
+          </button>
+          <p class="auth-hint">One button to log in or create an account.</p>
+        </div>
+
+        <div class="preview-card" aria-label="Preview of a Unify conversation">
+          <div class="preview-top">
+            <div class="preview-person">
+              <span class="avatar" aria-hidden="true">M</span>
+              <div>
+                <p class="person-name">Maya</p>
+                <p class="person-status">Online now</p>
+              </div>
+            </div>
+            <span class="status-dot" aria-hidden="true"></span>
+          </div>
+
+          <div class="preview-messages">
+            <div class="bubble bubble--in">Hey, are we still meeting at 6?</div>
+            <div class="bubble bubble--out">Yes! Just wrapped up here. See you shortly.</div>
+            <div class="bubble bubble--in">Perfect, see you soon.</div>
+          </div>
+
+          <div class="preview-input-bar" aria-hidden="true">
+            <span>Write a message…</span>
+            <span class="send-dot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14" />
+                <path d="m13 6 6 6-6 6" />
+              </svg>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="features">
+      <div class="container">
+        <div class="feature-grid">
+          <article class="feature-item">
+            <span class="feature-num">01</span>
+            <h2>Quiet by design</h2>
+            <p>A calm interface with only what you need to read and reply comfortably.</p>
+          </article>
+          <article class="feature-item">
+            <span class="feature-num">02</span>
+            <h2>One-button entry</h2>
+            <p>Hit the chat button to log in or sign up instantly—no separate menus to hunt through.</p>
+          </article>
+          <article class="feature-item">
+            <span class="feature-num">03</span>
+            <h2>Private &amp; simple</h2>
+            <p>Focused strictly on your conversations, without noise or distractions.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="cta-section">
+      <div class="container cta-inner">
+        <h2>Ready to say hello?</h2>
+        <p>Tap below to sign in or create your Unify account in seconds.</p>
+        <button
+          type="button"
+          class="chat-btn chat-btn--md"
+          data-open-auth="signup"
+        >
+          <svg class="chat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z" />
+            <circle cx="8.5" cy="11" r="0.8" fill="currentColor" stroke="none" />
+            <circle cx="12" cy="11" r="0.8" fill="currentColor" stroke="none" />
+            <circle cx="15.5" cy="11" r="0.8" fill="currentColor" stroke="none" />
+          </svg>
+          <span>Start chatting</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> Unify</p>
+      <div class="footer-links">
+        <a href="#features">Privacy</a>
+        <a href="#how-it-works">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating chatting button (always accessible for login / sign up) -->
+  <button
+    type="button"
+    class="floating-chat-btn"
+    data-open-auth="login"
+    aria-label="Open chat login and sign up"
+    title="Log in or sign up"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z" />
+      <circle cx="8.5" cy="11" r="0.85" fill="currentColor" stroke="none" />
+      <circle cx="12" cy="11" r="0.85" fill="currentColor" stroke="none" />
+      <circle cx="15.5" cy="11" r="0.85" fill="currentColor" stroke="none" />
+    </svg>
+  </button>
+
+  <!-- Unified Login / Sign Up Modal triggered by the Chatting Button -->
+  <div class="modal-backdrop" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="close-modal" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M6 6l12 12M18 6 6 18" />
+        </svg>
+      </button>
+
+      <div id="auth-form-view">
+        <div class="modal-header">
+          <span class="modal-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z" />
+              <circle cx="8.5" cy="11" r="0.8" fill="currentColor" stroke="none" />
+              <circle cx="12" cy="11" r="0.8" fill="currentColor" stroke="none" />
+              <circle cx="15.5" cy="11" r="0.8" fill="currentColor" stroke="none" />
+            </svg>
+          </span>
+          <h2 id="auth-title">Welcome to Unify</h2>
+          <p class="modal-subtitle">Log in or sign up to start chatting.</p>
+        </div>
+
+        <div class="auth-tabs" role="tablist" aria-label="Account access">
+          <button
+            type="button"
+            class="auth-tab is-active"
+            role="tab"
+            id="tab-login"
+            aria-selected="true"
+            aria-controls="auth-form"
+            data-mode="login"
+          >
+            Log in
+          </button>
+          <button
+            type="button"
+            class="auth-tab"
+            role="tab"
+            id="tab-signup"
+            aria-selected="false"
+            aria-controls="auth-form"
+            data-mode="signup"
+          >
+            Sign up
+          </button>
+        </div>
+
+        <form id="auth-form" class="auth-form" novalidate>
+          <div class="field" id="name-field" hidden>
+            <label for="auth-name">Full name</label>
+            <input id="auth-name" name="name" type="text" placeholder="Your name" autocomplete="name" />
+          </div>
+
+          <div class="field">
+            <label for="auth-email">Email</label>
+            <input id="auth-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+          </div>
+
+          <div class="field">
+            <label for="auth-password">Password</label>
+            <div class="password-wrap">
+              <input id="auth-password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required />
+              <button type="button" class="toggle-password" id="toggle-password" aria-label="Show password">Show</button>
+            </div>
+          </div>
+
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+
+          <button type="submit" class="submit-btn" id="submit-btn">Log in &amp; chat</button>
+        </form>
+
+        <p class="modal-footnote" id="modal-footnote">
+          New here?
+          <button type="button" class="inline-link" data-switch-mode="signup">Create an account</button>
+        </p>
+      </div>
+
+      <!-- Lightweight confirmation state after submitting the form -->
+      <div id="auth-success-view" class="success-view" hidden>
+        <span class="success-check" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m5 12 5 5L20 7" />
+          </svg>
+        </span>
+        <h2 id="success-title">You’re in</h2>
+        <p id="success-text" class="modal-subtitle">Ready to start chatting on Unify.</p>
+        <p class="demo-note">Demo mode — connect a backend later for live accounts and messaging.</p>
+        <button type="button" class="submit-btn" id="signout-btn">Sign out</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
